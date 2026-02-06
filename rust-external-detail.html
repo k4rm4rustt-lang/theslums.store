@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rust External — Product</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: #0a0a0a;
+      color: white;
+    }
+
+    /* Hero */
+    .hero {
+      background-color: #111;
+      padding: 2em;
+      text-align: center;
+      border-bottom: 1px solid #333;
+    }
+    .hero h1 { color: #DC143C; margin: 0; }
+    .hero p { color: #ccc; margin: 0.5em 0 0; }
+
+    /* Main container */
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 2em 1em;
+    }
+
+    .columns {
+      display: flex;
+      gap: 2em;
+      flex-wrap: wrap;
+    }
+
+    .column {
+      flex: 1 1 300px;
+    }
+
+    img.product {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #333;
+    }
+
+    .box {
+      background-color: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 1.5em;
+      margin-bottom: 1.5em;
+    }
+
+    .box h2 { color: #DC143C; margin-top: 0; }
+    .box ul { list-style: none; padding: 0; }
+    .box ul li { padding: 0.3em 0; color: #ccc; }
+
+    /* Pricing / Buy Screen */
+    .plans {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .plan {
+      background: #111;
+      border: 2px solid #333;
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+      width: 120px;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+    }
+
+    .plan.selected {
+      border-color: #DC143C;
+      box-shadow: 0 0 10px rgba(220,20,60,0.5);
+    }
+
+    .plan h3 { margin: 0; }
+    .plan span {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #DC143C;
+    }
+
+    .buy-btn {
+      padding: 0.8rem 1.8rem;
+      background: #06348b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      opacity: 0.5;
+      margin-top: 1rem;
+    }
+
+    .buy-btn.enabled {
+      opacity: 1;
+      background: #DC143C;
+    }
+
+    .back {
+      display: block;
+      margin-top: 2em;
+      text-align: center;
+      color: #cccccc;
+      text-decoration: none;
+    }
+    .back:hover { color: white; }
+
+    @media (max-width: 900px) {
+      .columns { flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Hero Section -->
+<div class="hero">
+  <h1>Rust External</h1>
+  <p>Fully external and undetected Rust software — view rules and select your plan below.</p>
+</div>
+
+<div class="container">
+  <div class="columns">
+
+    <!-- Left Column -->
+    <div class="column">
+      <img src="rust-external.jpg" alt="Rust External Detail" class="product">
+
+      <div class="box">
+        <h2>Features (Overview)</h2>
+        <ul>
+          <li>Safe configuration management – save/load/delete profiles</li>
+          <li>Customizable UI themes</li>
+          <li>Quality-of-life tools (neutral wording)</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>Requirements</h2>
+        <ul>
+          <li>Windows 10 / 11</li>
+          <li>Intel or AMD CPU</li>
+          <li>Internet connection</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="column">
+
+      <!-- Buy Screen -->
+      <div class="box">
+        <h2>Select Plan</h2>
+        <div class="plans">
+          <div class="plan" data-plan="1d"><h3>1 Day</h3><span>$7.99</span></div>
+          <div class="plan" data-plan="3d"><h3>3 Days</h3><span>$15.99</span></div>
+          <div class="plan" data-plan="7d"><h3>7 Days</h3><span>$29.99</span></div>
+          <div class="plan" data-plan="30d"><h3>30 Days</h3><span>$59.99</span></div>
+        </div>
+        <button id="buyBtn" class="buy-btn" disabled>Buy Now</button>
+      </div>
+
+      <!-- Rules Section -->
+      <div class="box">
+        <h2>Prohibited / Not Permitted Features</h2>
+        <ul>
+          <li>Silent Aim or any form of aim manipulation</li>
+          <li>Memory-based aim assistance or smoothing systems</li>
+          <li>Player ESP (Box, Name, Distance, Skeleton, Health, etc.)</li>
+          <li>Chams or model color manipulation (visible or invisible)</li>
+          <li>World ESP including resources, crates, or entity highlights</li>
+          <li>Fast loot, automated looting, or inventory manipulation</li>
+          <li>Zoom, FOV changes, or camera overrides</li>
+          <li>Interactive or free camera tools</li>
+          <li>Recoil control, spread modification, or bullet manipulation</li>
+          <li>No-clip, infinite jump, or movement exploits</li>
+          <li>Configuration systems used to toggle or automate restricted behavior</li>
+          <li>External overlays providing gameplay advantages</li>
+          <li>Any software that reads, writes, or interacts with game memory</li>
+          <li>Any attempt to bypass or interfere with anti-cheat systems</li>
+        </ul>
+        <p><strong>Violation of these rules may result in immediate enforcement action.</strong></p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<a href="products.html" class="back">← Back to Products</a>
+
+<script>
+  // Plan selection logic
+  const plans = document.querySelectorAll('.plan');
+  const buyBtn = document.getElementById('buyBtn');
+  let selectedPlan = null;
+
+  const stripeLinks = {
+    "1d": "https://buy.stripe.com/YOUR_1DAY_LINK",
+    "3d": "https://buy.stripe.com/YOUR_3DAY_LINK",
+    "7d": "https://buy.stripe.com/YOUR_7DAY_LINK",
+    "30d": "https://buy.stripe.com/YOUR_30DAY_LINK"
+  };
+
+  plans.forEach(plan => {
+    plan.addEventListener('click', () => {
+      plans.forEach(p => p.classList.remove('selected'));
+      plan.classList.add('selected');
+      selectedPlan = plan.dataset.plan;
+      buyBtn.disabled = false;
+      buyBtn.classList.add('enabled');
+    });
+  });
+
+  buyBtn.addEventListener('click', () => {
+    if (!selectedPlan) return;
+    window.location.href = stripeLinks[selectedPlan];
+  });
+</script>
+
+</body>
+</html>

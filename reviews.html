@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Slums Rust External – Reviews</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  background:#0f0f15;
+  color:#fff;
+  font-family:Arial, sans-serif;
+  margin:0;
+}
+
+.container {
+  max-width:900px;
+  margin:50px auto;
+  padding:0 20px;
+}
+
+h2 {
+  color:#f5c542;
+  margin-bottom:10px;
+}
+
+.stat {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.stat strong {
+  font-size:1.6rem;
+  color:#f5c542;
+}
+
+.reviews {
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  max-height:420px;
+  overflow-y:auto;
+}
+
+.review {
+  background:#1a1a28;
+  border:1px solid #333;
+  border-radius:14px;
+  padding:16px;
+}
+
+.top {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:6px;
+}
+
+.avatar {
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:#333;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+}
+
+.name {
+  font-weight:bold;
+}
+
+.stars {
+  margin-left:auto;
+  color:#f5c542;
+}
+
+.date {
+  font-size:0.8rem;
+  color:#aaa;
+  margin-top:6px;
+}
+
+p {
+  margin:0;
+  line-height:1.4;
+}
+
+.card {
+  margin:60px auto;
+  max-width:520px;
+  background:#1a1a28;
+  border:1px solid #333;
+  border-radius:16px;
+  padding:24px;
+}
+
+input, select, textarea, button {
+  width:100%;
+  margin-top:12px;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #333;
+  background:#0f0f15;
+  color:#fff;
+  font-size:1rem;
+}
+
+select option { color:#000; }
+
+button {
+  background:#f5c542;
+  color:#000;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover {
+  background:#e0b832;
+}
+
+small {
+  display:block;
+  margin-top:6px;
+  color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<!-- APPROVED REVIEWS -->
+<section class="container">
+  <h2>Reviews</h2>
+
+  <div class="stat">
+    <strong id="average">—</strong>
+    <span>Average Rating</span>
+  </div>
+
+  <div class="reviews" id="reviews"></div>
+</section>
+
+<!-- SUBMIT REVIEW -->
+<section class="container">
+  <div class="card">
+    <h2>Leave a Review</h2>
+    <p>Your review will be sent to Discord for approval.</p>
+
+    <form id="reviewForm">
+      <input id="name" placeholder="Name" maxlength="32" required>
+
+      <select id="rating" required>
+        <option value="">Rating</option>
+        <option value="5">★★★★★</option>
+        <option value="4">★★★★☆</option>
+        <option value="3">★★★☆☆</option>
+        <option value="2">★★☆☆☆</option>
+        <option value="1">★☆☆☆☆</option>
+      </select>
+
+      <textarea id="message" rows="4" maxlength="500" placeholder="Your review" required></textarea>
+
+      <button type="submit">Submit Review</button>
+      <small id="status"></small>
+    </form>
+  </div>
+</section>
+
+<script>
+const reviewsEl = document.getElementById("reviews");
+const avgEl = document.getElementById("average");
+const form = document.getElementById("reviewForm");
+const statusEl = document.getElementById("status");
+
+/* LOAD APPROVED REVIEWS */
+async function loadReviews() {
+  try {
+    const res = await fetch("/reviews");
+    const data = await res.json();
+
+    reviewsEl.innerHTML = "";
+
+    if (!data.length) {
+      avgEl.textContent = "—";
+      return;
+    }
+
+    let total = 0;
+
+    data.forEach(r => {
+      total += r.rating;
+
+      const el = document.createElement("article");
+      el.className = "review";
+      el.innerHTML = `
+        <div class="top">
+          <div class="avatar">${r.name.charAt(0)}</div>
+          <div class="name">${r.name}</div>
+          <div class="stars">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</div>
+        </div>
+        <p>${r.message}</p>
+        <div class="date">${new Date(r.date).toLocaleDateString()}</div>
+      `;
+
+      reviewsEl.appendChild(el);
+    });
+
+    avgEl.textContent = (total / data.length).toFixed(1);
+  } catch {
+    avgEl.textContent = "—";
+  }
+}
+
+loadReviews();
+
+/* SUBMIT REVIEW */
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const payload = {
+    name: form.name.value.trim(),
+    rating: Number(form.rating.value),
+    message: form.message.value.trim()
+  };
+
+  if (!payload.name || !payload.rating || !payload.message) {
+    statusEl.textContent = "Please fill out all fields.";
+    return;
+  }
+
+  statusEl.textContent = "Submitting...";
+
+  try {
+    const res = await fetch("/submit-review", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    statusEl.textContent = res.ok
+      ? "Review submitted for approval."
+      : "Submission failed.";
+
+    if (res.ok) form.reset();
+  } catch {
+    statusEl.textContent = "Server not running.";
+  }
+});
+</script>
+
+</body>
+</html>
